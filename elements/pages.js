@@ -50,6 +50,7 @@ output.page = {
   },
   profile: {
     privacy: 'Privacy & Security',
+    firstItem: 'Personal Information',
     logout: 'Log Out',
     logoutTitle: 'Log out\\?',
     logoutQuestion: 'Are you sure you want to log out\\?',

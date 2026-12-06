@@ -12,8 +12,6 @@ tags:
     visible: ${output.page.insights.subtitle}
     timeout: 15000
 - tapOn: ${output.page.nav.profile}
-- scrollUntilVisible:
-    element: ${output.page.profile.privacy}
-    direction: DOWN
+- assertVisible: ${output.page.profile.firstItem}
 - tapOn: ${output.page.nav.home}
 - assertVisible: ${output.page.home.status}

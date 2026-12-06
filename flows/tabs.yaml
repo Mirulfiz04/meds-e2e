@@ -8,7 +8,9 @@ tags:
 - tapOn: ${output.page.nav.history}
 - assertVisible: ${output.page.history.content}
 - tapOn: ${output.page.nav.insights}
-- assertVisible: ${output.page.insights.subtitle}
+- extendedWaitUntil: # the screen loads its data first; a plain assert can fire too early
+    visible: ${output.page.insights.subtitle}
+    timeout: 15000
 - tapOn: ${output.page.nav.profile}
 - scrollUntilVisible:
     element: ${output.page.profile.privacy}

@@ -46,7 +46,7 @@ output.page = {
     empty: 'No monitoring sessions found',
   },
   insights: {
-    subtitle: 'Your emotion & heart-rate analytics',
+    subtitle: 'Understand your emotions & wellness better.',
   },
   profile: {
     privacy: 'Privacy & Security',

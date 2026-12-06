@@ -17,8 +17,9 @@ flowchart LR
 - **Fail fast:** `maestro check-syntax` runs before the app is built.
 - **Reports:** each run uploads `maestro-report` (HTML for the signed-out flows, screenshots on failure).
 
-**Status: new.** The two signed-out flows pass in CI. The signed-in flows have not run yet.
-The job never fails the run yet (`continue-on-error`), so read the job result.
+**Status:** the five flows `login_negative`, `register_validation`, `login`, `tabs` and `logout` pass in CI.
+`camera_only_session` has not run in CI yet. The job never fails the run (`continue-on-error`), so read the job result.
+Signed-in flows upload no screenshots, because the artifact is public and can show the typed email.
 
 ## Flows
 

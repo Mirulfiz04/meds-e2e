@@ -35,7 +35,11 @@ for f in "${flows[@]}"; do
     ) ;;
   esac
   maestro test -e APP_ID="$APP_ID" "${args[@]}" \
-    "flows/$f.yaml" || { failed+=("$f"); adb exec-out screencap -p > "$OUT/$f.png"; }
+    "flows/$f.yaml" || {
+      failed+=("$f")
+      # signed-in screens can show the typed email and the artifact is public
+      case $f in login_negative | register_validation) adb exec-out screencap -p > "$OUT/$f.png" ;; esac
+    }
   echo "::endgroup::"
 done
 

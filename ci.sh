@@ -24,11 +24,17 @@ mkdir -p "$OUT"
 failed=()
 for f in "${flows[@]}"; do
   echo "::group::$f"
-  maestro test \
-    -e APP_ID="$APP_ID" \
-    -e TEST_USER_EMAIL="${TEST_USER_EMAIL:-}" \
-    -e TEST_USER_PASSWORD="${TEST_USER_PASSWORD:-}" \
-    -e CONFIRM_DEDICATED_ACCOUNT="${DEDICATED_ACCOUNT:-no}" \
+  # shortcut: reports only for signed-out flows, which never get the password (the files are public);
+  # add the others once a report from a signed-in run is shown to hold no credentials.
+  case $f in
+    login_negative | register_validation) args=(--format html --output "$OUT/report-$f.html") ;;
+    *) args=(
+      -e TEST_USER_EMAIL="${TEST_USER_EMAIL:-}"
+      -e TEST_USER_PASSWORD="${TEST_USER_PASSWORD:-}"
+      -e CONFIRM_DEDICATED_ACCOUNT="${DEDICATED_ACCOUNT:-no}"
+    ) ;;
+  esac
+  maestro test -e APP_ID="$APP_ID" "${args[@]}" \
     "flows/$f.yaml" || { failed+=("$f"); adb exec-out screencap -p > "$OUT/$f.png"; }
   echo "::endgroup::"
 done

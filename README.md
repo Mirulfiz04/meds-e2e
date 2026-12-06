@@ -14,6 +14,8 @@ flowchart LR
 - **Page Object Model:** every selector is in `elements/pages.js`.
 - **Reusable workflow:** `.github/workflows/e2e.yml`; the app repo needs only a few lines.
 - **Tagged flows:** `smoke`, `auth`, `destructive`.
+- **Fail fast:** `maestro check-syntax` runs before the app is built.
+- **Reports:** each run uploads `maestro-report` (HTML for the signed-out flows, screenshots on failure).
 
 **Status: new.** The two signed-out flows pass in CI. The signed-in flows have not run yet.
 The job never fails the run yet (`continue-on-error`), so read the job result.

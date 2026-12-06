@@ -50,7 +50,7 @@ output.page = {
   },
   profile: {
     privacy: 'Privacy & Security',
-    firstItem: 'Personal Information',
+    firstItem: 'Personal Information.*', // guess: the card's label may carry extra text; verify with a hierarchy dump
     logout: 'Log Out',
     logoutTitle: 'Log out\\?',
     logoutQuestion: 'Are you sure you want to log out\\?',

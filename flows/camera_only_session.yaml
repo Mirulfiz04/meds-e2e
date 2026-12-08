@@ -24,7 +24,19 @@ tags:
 # Turn the heart-rate sensor off => camera-only mode.
 - tapOn:
     id: ${output.page.readiness.heartRateSwitchId}
-# The button is below the fold, and stays disabled until the camera check passes.
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: ${output.page.readiness.seated}
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: ${output.page.readiness.face}
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: ${output.page.readiness.disclaimer}
+# The button is below the fold, and stays disabled until the checks pass.
 - scrollUntilVisible:
     element:
       id: ${output.page.readiness.startId}

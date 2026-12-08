@@ -1,0 +1,7 @@
+# Ticks one preparation-checklist item (Start stays disabled until all are ticked). Pass LABEL.
+appId: ${APP_ID}
+---
+- scrollUntilVisible:
+    element: ${LABEL}
+    timeout: 20000
+- tapOn: ${LABEL}

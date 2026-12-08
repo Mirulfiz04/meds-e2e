@@ -34,6 +34,9 @@ output.page = {
     heartRateSwitchId: 'heart_sensor_switch',
     startId: 'session_start',
     startAnyway: 'Start anyway',
+    seated: 'I am seated and ready.*',
+    face: 'My face is clearly visible.*',
+    disclaimer: 'I understand that this system is for wellness.*',
   },
   live: {
     cameraOnly: 'Camera-only mode.*',

@@ -57,6 +57,8 @@ for f in "${flows[@]}"; do
       sed -E 's/[[:alnum:]._%+-]+@[[:alnum:].-]+/<email>/g' | head -40
     echo "--- end of camera errors"
   fi
+  # The debug build logs a layout that does not fit; report it, it does not fail the flow.
+  adb logcat -d 2>/dev/null | grep -F "overflowed by" | sed -E "s/^.*(A Render)/overflow in $f: /" | head -10
   echo "::endgroup::"
 done
 

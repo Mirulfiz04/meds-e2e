@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v7 # these flows; ci.sh expects to sit in e2e/maestro
         with:
           repository: Mirulfiz04/meds-e2e
-          ref: main
+          ref: qa/signals-97
           path: e2e/maestro
           persist-credentials: false
       - uses: actions/setup-java@v6

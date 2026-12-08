@@ -1,0 +1,83 @@
+# MEDS PR 97 / #90: heart rate only, with the simulated sensor.
+appId: ${APP_ID}
+---
+- runScript: ../elements/pages.js
+- runFlow: ../common/login.yaml
+- runFlow: ../common/delete_history.yaml
+- tapOn: ${output.page.nav.profile}
+- scrollUntilVisible:
+    element: 'Connected Devices.*'
+- tapOn: 'Connected Devices.*'
+- scrollUntilVisible:
+    element: 'Bluetooth or simulated sensor'
+- tapOn: 'Bluetooth or simulated sensor'
+- tapOn: 'Simulated.*'
+- assertVisible: '.*Simulated sensor active.*'
+- back
+- back
+- tapOn: ${output.page.nav.home}
+- tapOn: ${output.page.home.startSession}
+- extendedWaitUntil:
+    visible: ${output.page.readiness.title}
+    timeout: 20000
+- tapOn:
+    id: face_switch
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: 'I am seated and ready.*'
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: 'My finger is placed correctly.*'
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: 'I have remained still.*'
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: 'I understand that this system.*'
+- scrollUntilVisible:
+    element:
+      id: session_start
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: session_start
+      enabled: true
+    timeout: 60000
+- tapOn:
+    id: session_start
+- tapOn:
+    text: 'Start anyway'
+    optional: true
+- extendedWaitUntil:
+    visible: '.*(BPM|Body: ).*'
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible: "qa-wait-text-that-never-appears"
+    timeout: 20000
+- tapOn:
+    id: session_stop
+- tapOn:
+    id: session_stop_confirm
+- extendedWaitUntil:
+    notVisible: ${output.page.live.endTitle}
+    timeout: 20000
+- extendedWaitUntil:
+    notVisible: "qa-wait-text-that-never-appears"
+    timeout: 5000
+- launchApp
+- tapOn: ${output.page.nav.history}
+- assertNotVisible: ${output.page.history.empty}
+- assertVisible: '.*[0-9]+ BPM.*'
+- tapOn: '.*View Summary.*'
+- scrollUntilVisible:
+    element: 'Full Logs'
+    timeout: 20000
+- tapOn: 'Full Logs'
+# The title counts the saved readings: at least one.
+- assertVisible: 'Full Logs \([1-9][0-9]*\).*'
+- launchApp
+- runFlow: ../common/delete_history.yaml

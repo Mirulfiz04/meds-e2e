@@ -1,0 +1,89 @@
+# MEDS PR 97 / #91: voice only. The app branch answers with a generated tone (CI has no mic).
+appId: ${APP_ID}
+---
+- runScript: ../elements/pages.js
+- runFlow: ../common/login.yaml
+- runFlow: ../common/delete_history.yaml
+- tapOn: ${output.page.home.startSession}
+- extendedWaitUntil:
+    visible: ${output.page.readiness.title}
+    timeout: 20000
+- scrollUntilVisible:
+    element: 'Voice recognition.*'
+- tapOn: 'Voice recognition.*'
+- tapOn:
+    text: 'While using the app'
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: face_switch
+    direction: UP
+- tapOn:
+    id: face_switch
+- tapOn:
+    id: heart_sensor_switch
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: 'I am seated and ready.*'
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: 'I am in a quiet place.*'
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: 'I allow MEDS to use my microphone.*'
+- runFlow:
+    file: ../common/tick.yaml
+    env:
+      LABEL: 'I understand that this system.*'
+- scrollUntilVisible:
+    element:
+      id: session_start
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: session_start
+      enabled: true
+    timeout: 60000
+- tapOn:
+    id: session_start
+- tapOn:
+    text: 'Start anyway'
+    optional: true
+# The first prompt appears after 60 s.
+- extendedWaitUntil:
+    visible:
+      id: voice_check_now
+    timeout: 90000
+- tapOn:
+    id: voice_check_now
+- extendedWaitUntil:
+    visible: '.*voice sounded.*'
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible: "qa-wait-text-that-never-appears"
+    timeout: 5000
+- tapOn:
+    id: session_stop
+- tapOn:
+    id: session_stop_confirm
+- extendedWaitUntil:
+    notVisible: ${output.page.live.endTitle}
+    timeout: 20000
+- extendedWaitUntil:
+    notVisible: "qa-wait-text-that-never-appears"
+    timeout: 5000
+- launchApp
+- tapOn: ${output.page.nav.history}
+- assertNotVisible: ${output.page.history.empty}
+- tapOn: '.*View Summary.*'
+- scrollUntilVisible:
+    element: 'Full Logs'
+    timeout: 20000
+- tapOn: 'Full Logs'
+# The title counts the saved readings: at least one.
+- assertVisible: 'Full Logs \([1-9][0-9]*\).*'
+- launchApp
+- runFlow: ../common/delete_history.yaml

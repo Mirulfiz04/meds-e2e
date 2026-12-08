@@ -11,11 +11,10 @@ adb install -r ../../build/app/outputs/flutter-apk/app-debug.apk || exit 1
 adb shell settings put global hide_error_dialogs 1
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
 
-flows=(login_negative register_validation)
+flows=()
 if [ -n "${TEST_USER_EMAIL:-}" ] && [ -n "${TEST_USER_PASSWORD:-}" ]; then
-  flows+=(login tabs logout)
-  # The session flow writes real rows and clears history, so it needs an explicit opt-in.
-  [ "${DEDICATED_ACCOUNT:-}" = "yes" ] && flows+=(camera_only_session)
+  # QA temp branch for MEDS PR 97: only the two no-face sessions.
+  [ "${DEDICATED_ACCOUNT:-}" = "yes" ] && flows=(signals_hr signals_voice)
 else
   echo "::warning::MAESTRO_TEST_EMAIL / MAESTRO_TEST_PASSWORD not set - running signed-out flows only."
 fi

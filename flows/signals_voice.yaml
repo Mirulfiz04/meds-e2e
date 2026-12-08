@@ -53,21 +53,20 @@ appId: ${APP_ID}
     optional: true
 # The first prompt appears after 60 s.
 - extendedWaitUntil:
-    visible:
-      id: voice_check_now
+    visible: 'Check now'
     timeout: 90000
-- tapOn:
-    id: voice_check_now
+- tapOn: 'Check now'
 - extendedWaitUntil:
     visible: '.*voice sounded.*'
     timeout: 30000
 - extendedWaitUntil:
     notVisible: "qa-wait-text-that-never-appears"
     timeout: 5000
-- tapOn:
-    id: session_stop
-- tapOn:
-    id: session_stop_confirm
+- scrollUntilVisible:
+    element: 'Stop Session'
+    timeout: 20000
+- tapOn: 'Stop Session'
+- tapOn: 'End Session'
 - extendedWaitUntil:
     notVisible: ${output.page.live.endTitle}
     timeout: 20000

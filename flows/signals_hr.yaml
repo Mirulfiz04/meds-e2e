@@ -59,10 +59,11 @@ appId: ${APP_ID}
 - extendedWaitUntil:
     notVisible: "qa-wait-text-that-never-appears"
     timeout: 20000
-- tapOn:
-    id: session_stop
-- tapOn:
-    id: session_stop_confirm
+- scrollUntilVisible:
+    element: 'Stop Session'
+    timeout: 20000
+- tapOn: 'Stop Session'
+- tapOn: 'End Session'
 - extendedWaitUntil:
     notVisible: ${output.page.live.endTitle}
     timeout: 20000

@@ -62,8 +62,7 @@ tags:
 - tapOn:
     id: ${output.page.live.stopId}
 - assertVisible: ${output.page.live.endTitle}
-- tapOn:
-    id: ${output.page.live.endConfirmId}
+- tapOn: ${output.page.live.endConfirm}
 - extendedWaitUntil:
     notVisible: ${output.page.live.endTitle}
     timeout: 20000

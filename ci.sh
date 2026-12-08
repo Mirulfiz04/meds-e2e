@@ -16,9 +16,7 @@ adb shell am force-stop com.google.android.apps.nexuslauncher
 flows=(login_negative register_validation)
 if [ -n "${TEST_USER_EMAIL:-}" ] && [ -n "${TEST_USER_PASSWORD:-}" ]; then
   flows+=(login tabs logout)
-  # The session flow writes real rows and clears history, so it needs an explicit opt-in.
-  # shortcut: all runs share one account, so two at once can clear each other's session;
-  # re-run the job if that happens, give runs their own accounts if it happens often.
+  # The session flow writes real rows, so it needs an explicit opt-in.
   [ "${DEDICATED_ACCOUNT:-}" = "yes" ] && flows+=(camera_only_session)
 else
   echo "::warning::MAESTRO_TEST_EMAIL / MAESTRO_TEST_PASSWORD not set - running signed-out flows only."

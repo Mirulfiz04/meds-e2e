@@ -49,6 +49,8 @@ output.page = {
   history: {
     content: 'Search session or date|No monitoring sessions found',
     empty: 'No monitoring sessions found.*',
+    search: 'Search session or date.*',
+    card: '.*View Summary.*',
   },
   insights: {
     subtitle: 'Understand your emotions & wellness better.',

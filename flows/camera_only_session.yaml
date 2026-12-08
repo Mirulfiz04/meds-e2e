@@ -1,22 +1,16 @@
-# L-01, L-03, L-04: camera-only session, start to stop, then check History.
+# L-01, L-03, L-04: camera-only session, start to stop, then find that session in History.
 #
-# Pass -e CONFIRM_DEDICATED_ACCOUNT=yes ONLY for a dedicated test account. It then clears the
-# account's session history before and after, which also makes the final History check meaningful.
-# Without it, the last assertion passes whenever ANY old session exists.
+# It deletes nothing: all CI runs share one test account, so clearing history would break
+# a run happening at the same time. The sessions pile up on that account.
 #
-# Emulator note: it has no real face, so "Face visibility" warns and the app asks
-# "Start with warnings?"; the optional tap below handles it.
+# Emulator note: it has no real face, so the app may ask "Start with warnings?"; the optional
+# tap below handles it.
 appId: ${APP_ID}
 tags:
   - auth
-  - destructive
 ---
 - runScript: ../elements/pages.js
 - runFlow: ../common/login.yaml
-- runFlow:
-    when:
-      true: ${CONFIRM_DEDICATED_ACCOUNT == 'yes'}
-    file: ../common/delete_history.yaml
 - tapOn: ${output.page.home.startSession}
 - extendedWaitUntil:
     visible: ${output.page.readiness.title}
@@ -67,6 +61,9 @@ tags:
 - scrollUntilVisible:
     element: ${output.page.live.timerRunning}
     timeout: 20000
+# Remember this session's id (same card as the clock), so History can be searched for it.
+- copyTextFrom: '.*Session ID: .*'
+- evalScript: "${output.sid = maestro.copiedText.match(/Session ID: ([0-9a-f]+)/)[1]}"
 # Stop and the dialog's confirm are tapped by text: their ids do not reach Android.
 - scrollUntilVisible:
     element: ${output.page.live.stop}
@@ -84,8 +81,10 @@ tags:
 # Relaunch WITHOUT clearing state: the sign-in persists and the app opens on Home.
 - launchApp
 - tapOn: ${output.page.nav.history}
-- assertNotVisible: ${output.page.history.empty}
-- runFlow:
-    when:
-      true: ${CONFIRM_DEDICATED_ACCOUNT == 'yes'}
-    file: ../common/delete_history.yaml
+- tapOn: ${output.page.history.search}
+- inputText: ${output.sid}
+- hideKeyboard
+# The search leaves only our session, so a card (not an empty state) must show.
+- scrollUntilVisible:
+    element: ${output.page.history.card}
+    timeout: 20000

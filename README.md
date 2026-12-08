@@ -20,7 +20,7 @@ flowchart LR
 - **Runs:** see [the MEDS Actions tab](https://github.com/Mirulfiz04/MEDS/actions/workflows/maestro.yml); this repo has none of its own.
 
 **Status:** all six flows pass in CI, and a failed flow fails the run.
-All runs share one test account, so two session runs at once can clear each other's data: re-run the job.
+All runs share one test account, so no flow deletes data; the test sessions pile up there.
 Signed-in flows upload no screenshots, because the artifact is public and can show the typed email.
 
 ## Flows
@@ -50,7 +50,7 @@ jobs:
 ```
 
 Signed-in flows need those two secrets. The session flow also needs the variable
-`MAESTRO_DEDICATED_ACCOUNT=yes`, which **clears that account's session history**.
+`MAESTRO_DEDICATED_ACCOUNT=yes`, which **adds a session to that account** on every run.
 
 ## Rules
 

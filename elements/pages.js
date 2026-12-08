@@ -39,7 +39,7 @@ output.page = {
     disclaimer: 'I understand that this system is for wellness.*',
   },
   live: {
-    title: 'Live Session',
+    title: 'Live Session.*', // merged with the notification badge
     cameraOnly: '.*Camera-only mode.*',
     timerRunning: '.*00:(0[1-9]|[1-5][0-9]).*', // the session clock has left 00:00 (MEDS #8)
     stopId: 'session_stop',

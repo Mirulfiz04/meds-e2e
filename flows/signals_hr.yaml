@@ -74,6 +74,8 @@ appId: ${APP_ID}
 - tapOn: ${output.page.nav.history}
 - assertNotVisible: ${output.page.history.empty}
 - assertVisible: '.*[0-9]+ BPM.*'
+# A pulse-only session must not claim a face emotion anywhere (ea7c9d0).
+- assertNotVisible: '.*(Neutral|Happy|Sad|Angry|Fear|Disgust|Surprise).*'
 - tapOn: '.*View Summary.*'
 - scrollUntilVisible:
     element: 'Full Logs'

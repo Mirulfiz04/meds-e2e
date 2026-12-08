@@ -24,6 +24,7 @@ fi
 
 mkdir -p "$OUT"
 failed=()
+adb shell settings put system font_scale 1.3 # QA temp, never merge
 for f in "${flows[@]}"; do
   echo "::group::$f"
   # shortcut: reports only for signed-out flows, which never get the password (the files are public);

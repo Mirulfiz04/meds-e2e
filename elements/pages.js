@@ -39,7 +39,8 @@ output.page = {
     disclaimer: 'I understand that this system is for wellness.*',
   },
   live: {
-    cameraOnly: 'Camera-only mode.*',
+    title: 'Live Session',
+    cameraOnly: '.*Camera-only mode.*',
     timerRunning: '.*00:(0[1-9]|[1-5][0-9]).*', // the session clock has left 00:00 (MEDS #8)
     stopId: 'session_stop',
     endTitle: 'End Monitoring Session\\?',

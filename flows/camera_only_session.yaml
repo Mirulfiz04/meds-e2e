@@ -52,13 +52,23 @@ tags:
     text: ${output.page.readiness.startAnyway}
     optional: true
 - extendedWaitUntil:
-    visible: ${output.page.live.cameraOnly}
+    visible: ${output.page.live.title}
     timeout: 30000
+# The rest of the live screen is below the camera preview, so scroll to it.
+- scrollUntilVisible:
+    element: ${output.page.live.cameraOnly}
+    timeout: 20000
 # shortcut: fixed 8 s wait so at least one reading is saved (every 5 s); no "readings saved" text to wait on.
 - extendedWaitUntil:
     notVisible: "qa-wait-text-that-never-appears"
     timeout: 8000
-- assertVisible: ${output.page.live.timerRunning}
+- scrollUntilVisible:
+    element: ${output.page.live.timerRunning}
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: ${output.page.live.stopId}
+    timeout: 20000
 - tapOn:
     id: ${output.page.live.stopId}
 - assertVisible: ${output.page.live.endTitle}

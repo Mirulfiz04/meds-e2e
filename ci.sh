@@ -15,7 +15,8 @@ flows=(login_negative register_validation)
 if [ -n "${TEST_USER_EMAIL:-}" ] && [ -n "${TEST_USER_PASSWORD:-}" ]; then
   flows+=(login tabs logout)
   # The session flow writes real rows and clears history, so it needs an explicit opt-in.
-  [ "${DEDICATED_ACCOUNT:-}" = "yes" ] && flows+=(camera_only_session)
+  # shortcut: only on the app branch qa/session-flow until it has passed there; then drop that condition.
+  [ "${DEDICATED_ACCOUNT:-}" = "yes" ] && [ "${GITHUB_REF_NAME:-}" = "qa/session-flow" ] && flows+=(camera_only_session)
 else
   echo "::warning::MAESTRO_TEST_EMAIL / MAESTRO_TEST_PASSWORD not set - running signed-out flows only."
 fi

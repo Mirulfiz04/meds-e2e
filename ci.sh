@@ -10,6 +10,8 @@ adb install -r ../../build/app/outputs/flutter-apk/app-debug.apk || exit 1
 # A slow CI emulator raises "Pixel Launcher isn't responding", which covers the app.
 adb shell settings put global hide_error_dialogs 1
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
+# A popup already on screen survives both lines above; stopping the launcher closes it.
+adb shell am force-stop com.google.android.apps.nexuslauncher
 
 flows=(login_negative register_validation)
 if [ -n "${TEST_USER_EMAIL:-}" ] && [ -n "${TEST_USER_PASSWORD:-}" ]; then

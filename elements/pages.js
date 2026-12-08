@@ -42,9 +42,9 @@ output.page = {
     title: 'Live Session.*', // merged with the notification badge
     cameraOnly: '.*Camera-only mode.*',
     timerRunning: '.*00:(0[1-9]|[1-5][0-9]).*', // the session clock has left 00:00 (MEDS #8)
-    stopId: 'session_stop',
+    stop: 'Stop Session',
     endTitle: 'End Monitoring Session\\?',
-    endConfirmId: 'session_stop_confirm',
+    endConfirm: 'End Session',
   },
   history: {
     content: 'Search session or date|No monitoring sessions found',

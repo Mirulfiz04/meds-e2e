@@ -67,15 +67,13 @@ tags:
 - scrollUntilVisible:
     element: ${output.page.live.timerRunning}
     timeout: 20000
+# Stop and the dialog's confirm are tapped by text: their ids do not reach Android.
 - scrollUntilVisible:
-    element:
-      id: ${output.page.live.stopId}
+    element: ${output.page.live.stop}
     timeout: 20000
-- tapOn:
-    id: ${output.page.live.stopId}
+- tapOn: ${output.page.live.stop}
 - assertVisible: ${output.page.live.endTitle}
-- tapOn:
-    id: ${output.page.live.endConfirmId}
+- tapOn: ${output.page.live.endConfirm}
 - extendedWaitUntil:
     notVisible: ${output.page.live.endTitle}
     timeout: 20000

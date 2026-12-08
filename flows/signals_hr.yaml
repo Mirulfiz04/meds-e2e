@@ -20,8 +20,7 @@ appId: ${APP_ID}
 - extendedWaitUntil:
     visible: ${output.page.readiness.title}
     timeout: 20000
-- tapOn:
-    id: face_switch
+- tapOn: 'Face recognition.*'
 - runFlow:
     file: ../common/tick.yaml
     env:

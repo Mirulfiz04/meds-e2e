@@ -43,7 +43,7 @@ tags:
     timeout: 20000
 - extendedWaitUntil:
     visible:
-      id: ${output.page.readiness.startId}
+      text: 'Start Session'
       enabled: true
     timeout: 60000
 - tapOn:

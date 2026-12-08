@@ -3,5 +3,6 @@ appId: ${APP_ID}
 ---
 - scrollUntilVisible:
     element: ${LABEL}
+    centerElement: true # at the screen's edge the round Re-check button takes the tap
     timeout: 20000
 - tapOn: ${LABEL}

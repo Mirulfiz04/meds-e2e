@@ -43,7 +43,7 @@ appId: ${APP_ID}
     timeout: 20000
 - extendedWaitUntil:
     visible:
-      id: session_start
+      text: 'Start Session'
       enabled: true
     timeout: 60000
 # Go to the very end: the round Re-check button floats over a button left at the screen's edge.

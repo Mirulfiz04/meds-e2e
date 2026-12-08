@@ -46,6 +46,8 @@ tags:
       id: ${output.page.readiness.startId}
       enabled: true
     timeout: 60000
+# Go to the very end: the round Re-check button floats over a button left at the screen's edge.
+- scroll
 - tapOn:
     id: ${output.page.readiness.startId}
 - tapOn:

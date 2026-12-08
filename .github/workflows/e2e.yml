@@ -20,8 +20,6 @@ jobs:
     env:
       MAESTRO_CLI_NO_ANALYTICS: '1'
     timeout-minutes: 45
-    # shortcut: never fails the run while the flows are new; delete once they pass reliably.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v7 # the caller's code
       - uses: actions/checkout@v7 # these flows; ci.sh expects to sit in e2e/maestro

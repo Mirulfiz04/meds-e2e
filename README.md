@@ -15,10 +15,12 @@ flowchart LR
 - **Reusable workflow:** `.github/workflows/e2e.yml`; the app repo needs only a few lines.
 - **Tagged flows:** `smoke`, `auth`, `destructive`.
 - **Fail fast:** `maestro check-syntax` runs before the app is built.
-- **Reports:** each run uploads `maestro-report` (HTML for the signed-out flows, screenshots on failure).
+- **Reports:** each run uploads `maestro-report` (HTML and failure screenshots for the signed-out flows).
+  When any flow fails, the job log lists the labels that were on screen.
+- **Runs:** see [the MEDS Actions tab](https://github.com/Mirulfiz04/MEDS/actions/workflows/maestro.yml); this repo has none of its own.
 
-**Status:** the five flows `login_negative`, `register_validation`, `login`, `tabs` and `logout` pass in CI.
-`camera_only_session` has not run in CI yet. The job never fails the run (`continue-on-error`), so read the job result.
+**Status:** all six flows pass in CI, and a failed flow fails the run.
+All runs share one test account, so two session runs at once can clear each other's data: re-run the job.
 Signed-in flows upload no screenshots, because the artifact is public and can show the typed email.
 
 ## Flows
@@ -32,7 +34,8 @@ Signed-in flows upload no screenshots, because the artifact is public and can sh
 | `flows/logout.yaml` | Scroll to the end, Log Out, confirm |
 | `flows/camera_only_session.yaml` | Camera-only session start to stop, session appears in History |
 
-`common/` holds shared steps. Not automated: ESP32, smartwatch, voice, emotion accuracy,
+`common/` holds shared steps. To add a flow: put its selectors in `elements/pages.js`, add
+`flows/<name>.yaml`, and add `<name>` to the list in `ci.sh`. Not automated: ESP32, smartwatch, voice, emotion accuracy,
 push notifications, email export.
 
 ## Use it from the app repo

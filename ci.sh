@@ -38,6 +38,12 @@ for f in "${flows[@]}"; do
   maestro test -e APP_ID="$APP_ID" "${args[@]}" \
     "flows/$f.yaml" || {
       failed+=("$f")
+      # What was on screen, as text: safe where a screenshot is not (secrets are masked, emails cut here).
+      echo "--- screen when $f failed"
+      maestro hierarchy 2>/dev/null |
+        grep -oE '"(accessibilityText|text|hintText|resource-id|enabled|checked|bounds)" *: *"[^"]+"' |
+        grep -vE '"enabled" *: *"true"|"checked" *: *"false"' |
+        sed -E 's/[[:alnum:]._%+-]+@[[:alnum:].-]+/<email>/g' | head -300
       # signed-in screens can show the typed email and the artifact is public
       case $f in login_negative | register_validation) adb exec-out screencap -p > "$OUT/$f.png" ;; esac
     }

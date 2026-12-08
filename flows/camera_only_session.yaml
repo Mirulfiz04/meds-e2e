@@ -22,11 +22,14 @@ tags:
     visible: ${output.page.readiness.title}
     timeout: 20000
 # Turn the heart-rate sensor off => camera-only mode.
-- tapOn: ${output.page.readiness.heartRateSwitch}
+- tapOn:
+    id: ${output.page.readiness.heartRateSwitchId}
 - extendedWaitUntil:
-    visible: ${output.page.readiness.start}
+    visible:
+      id: ${output.page.readiness.startId}
     timeout: 60000
-- tapOn: ${output.page.readiness.start}
+- tapOn:
+    id: ${output.page.readiness.startId}
 - tapOn:
     text: ${output.page.readiness.startAnyway}
     optional: true
@@ -37,9 +40,11 @@ tags:
 - extendedWaitUntil:
     notVisible: "qa-wait-text-that-never-appears"
     timeout: 8000
-- tapOn: ${output.page.live.stop}
+- tapOn:
+    id: ${output.page.live.stopId}
 - assertVisible: ${output.page.live.endTitle}
-- tapOn: ${output.page.live.endConfirm}
+- tapOn:
+    id: ${output.page.live.endConfirmId}
 - extendedWaitUntil:
     notVisible: ${output.page.live.endTitle}
     timeout: 20000

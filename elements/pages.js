@@ -31,15 +31,15 @@ output.page = {
   },
   readiness: {
     title: 'Session options',
-    heartRateSwitch: 'Heart-rate sensor',
-    start: 'Start Session',
+    heartRateSwitchId: 'heart_sensor_switch',
+    startId: 'session_start',
     startAnyway: 'Start anyway',
   },
   live: {
     cameraOnly: 'Camera-only mode',
-    stop: 'Stop Session',
+    stopId: 'session_stop',
     endTitle: 'End Monitoring Session\\?',
-    endConfirm: 'End Session',
+    endConfirmId: 'session_stop_confirm',
   },
   history: {
     content: 'Search session or date|No monitoring sessions found',
@@ -49,7 +49,7 @@ output.page = {
     subtitle: 'Understand your emotions & wellness better.',
   },
   profile: {
-    privacy: 'Privacy & Security',
+    privacy: 'Privacy & Security.*', // the card label repeats the title (MEDS #99)
     firstItem: 'Personal Information.*', // guess: the card's label may carry extra text; verify with a hierarchy dump
     logout: 'Log Out',
     logoutTitle: 'Log out\\?',

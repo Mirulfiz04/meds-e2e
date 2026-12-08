@@ -46,6 +46,8 @@ appId: ${APP_ID}
       id: session_start
       enabled: true
     timeout: 60000
+# Go to the very end: the round Re-check button floats over a button left at the screen's edge.
+- scroll
 - tapOn:
     id: session_start
 - tapOn:

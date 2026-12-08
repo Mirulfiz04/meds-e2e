@@ -38,6 +38,7 @@ for f in "${flows[@]}"; do
       -e CONFIRM_DEDICATED_ACCOUNT="${DEDICATED_ACCOUNT:-no}"
     ) ;;
   esac
+  adb logcat -c 2>/dev/null
   maestro test -e APP_ID="$APP_ID" "${args[@]}" \
     "flows/$f.yaml" || {
       failed+=("$f")
@@ -50,6 +51,14 @@ for f in "${flows[@]}"; do
       # signed-in screens can show the typed email and the artifact is public
       case $f in login_negative | register_validation) adb exec-out screencap -p > "$OUT/$f.png" ;; esac
     }
+  # A passing session can still hide a camera fight, so list camera errors from the device log.
+  if [ "$f" = camera_only_session ]; then
+    echo "--- camera errors in the device log during $f"
+    adb logcat -d 2>/dev/null |
+      grep -iE "CameraException|CameraEmotionProbe|CAMERA_IN_USE|camera.*(already|in) use|ERROR_CAMERA|MAX_CAMERAS|CameraAccessException|Broken pipe.*camera|camera.*(failed|disconnected)" |
+      sed -E 's/[[:alnum:]._%+-]+@[[:alnum:].-]+/<email>/g' | head -40
+    echo "--- end of camera errors"
+  fi
   echo "::endgroup::"
 done
 

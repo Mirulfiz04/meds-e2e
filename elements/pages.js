@@ -30,20 +30,21 @@ output.page = {
     status: 'Current Status.*',
   },
   readiness: {
-    title: 'Session options',
+    title: 'Session options.*',
     heartRateSwitchId: 'heart_sensor_switch',
     startId: 'session_start',
     startAnyway: 'Start anyway',
   },
   live: {
-    cameraOnly: 'Camera-only mode',
+    cameraOnly: 'Camera-only mode.*',
+    timerRunning: '.*00:(0[1-9]|[1-5][0-9]).*', // the session clock has left 00:00 (MEDS #8)
     stopId: 'session_stop',
     endTitle: 'End Monitoring Session\\?',
     endConfirmId: 'session_stop_confirm',
   },
   history: {
     content: 'Search session or date|No monitoring sessions found',
-    empty: 'No monitoring sessions found',
+    empty: 'No monitoring sessions found.*',
   },
   insights: {
     subtitle: 'Understand your emotions & wellness better.',

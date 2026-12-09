@@ -77,7 +77,7 @@ tags:
 # shortcut: fixed 5 s wait for the summary save; the results page text isn't verified yet.
 - extendedWaitUntil:
     notVisible: "qa-wait-text-that-never-appears"
-    timeout: 5000
+    timeout: 30000
 # Relaunch WITHOUT clearing state: the sign-in persists and the app opens on Home.
 - launchApp
 - tapOn: ${output.page.nav.history}

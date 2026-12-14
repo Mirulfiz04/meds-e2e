@@ -1,0 +1,47 @@
+# QA TEMP. Runs after camera_only_session WITHOUT clearing state: signed in, heart sensor remembered off.
+appId: ${APP_ID}
+---
+- runScript: ../elements/pages.js
+- launchApp
+- extendedWaitUntil:
+    visible: ${output.page.home.startSession}
+    timeout: 30000
+# 134: the bell opens the list
+- tapOn: 'Notifications.*'
+- extendedWaitUntil:
+    visible: 'Mark all read|No notifications yet|Could not refresh notifications'
+    timeout: 20000
+- takeScreenshot: qa-notifications
+- back
+- tapOn: ${output.page.nav.history}
+- takeScreenshot: qa-history
+- tapOn: ${output.page.nav.home}
+# 137: one tap on Live, then touch nothing
+- tapOn: 'Start a live session.*'
+- extendedWaitUntil:
+    visible: 'Start anyway|Live Session.*'
+    timeout: 60000
+- takeScreenshot: qa-autostart
+- tapOn:
+    text: ${output.page.readiness.startAnyway}
+    optional: true
+- extendedWaitUntil:
+    visible: ${output.page.live.title}
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "qa-wait-text-that-never-appears"
+    timeout: 8000
+    optional: true
+- takeScreenshot: qa-live
+- scrollUntilVisible:
+    element: ${output.page.live.stop}
+    timeout: 20000
+- tapOn: ${output.page.live.stop}
+- tapOn: ${output.page.live.endConfirm}
+- extendedWaitUntil:
+    notVisible: ${output.page.live.endTitle}
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "qa-wait-text-that-never-appears"
+    timeout: 12000
+    optional: true

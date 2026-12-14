@@ -1,8 +1,13 @@
-# Ticks one preparation-checklist item (Start stays disabled until all are ticked). Pass LABEL.
+# Ticks one preparation-checklist item on builds that still have the checklist (Start stays
+# disabled until all are ticked there). MEDS#151 removes it, so both steps are optional.
+# Delete this file, its calls and the three pages.js entries once #151 is merged. Pass LABEL.
 appId: ${APP_ID}
 ---
 - scrollUntilVisible:
     element: ${LABEL}
-    centerElement: true # at the screen's edge the round Re-check button takes the tap
-    timeout: 20000
-- tapOn: ${LABEL}
+    centerElement: true # at the screen's edge the round button takes the tap
+    timeout: 8000
+    optional: true
+- tapOn:
+    text: ${LABEL}
+    optional: true

@@ -15,7 +15,8 @@ tags:
 - extendedWaitUntil:
     visible: ${output.page.readiness.title}
     timeout: 20000
-# Turn the heart-rate sensor off => camera-only mode.
+# Turn the heart-rate sensor off => camera-only mode. Keep this the first tap: touching the
+# screen also stops the automatic start (MEDS#151).
 - tapOn:
     id: ${output.page.readiness.heartRateSwitchId}
 - runFlow:
@@ -40,7 +41,7 @@ tags:
       text: 'Start Session'
       enabled: true
     timeout: 60000
-# Go to the very end: the round Re-check button floats over a button left at the screen's edge.
+# Go to the very end: the round docked button floats over a button left at the screen's edge.
 - scroll
 - tapOn:
     id: ${output.page.readiness.startId}

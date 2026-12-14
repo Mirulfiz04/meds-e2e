@@ -16,21 +16,9 @@ tags:
     visible: ${output.page.readiness.title}
     timeout: 20000
 # Turn the heart-rate sensor off => camera-only mode. Keep this the first tap: touching the
-# screen also stops the automatic start (MEDS#151).
+# screen also stops the automatic start (MEDS#137).
 - tapOn:
     id: ${output.page.readiness.heartRateSwitchId}
-- runFlow:
-    file: ../common/tick.yaml
-    env:
-      LABEL: ${output.page.readiness.seated}
-- runFlow:
-    file: ../common/tick.yaml
-    env:
-      LABEL: ${output.page.readiness.face}
-- runFlow:
-    file: ../common/tick.yaml
-    env:
-      LABEL: ${output.page.readiness.disclaimer}
 # The button is below the fold, and stays disabled until the checks pass.
 - scrollUntilVisible:
     element:

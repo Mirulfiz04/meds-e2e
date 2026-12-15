@@ -32,7 +32,7 @@ Signed-in flows upload no screenshots, because the artifact is public and can sh
 | `flows/login.yaml` | Sign in, land on Home |
 | `flows/tabs.yaml` | Home, History, Insights, Profile navigation |
 | `flows/logout.yaml` | Scroll to the end, Log Out, confirm |
-| `flows/camera_only_session.yaml` | Camera-only session start to stop, session appears in History |
+| `flows/camera_only_session.yaml` | Camera-only session start to stop, session appears in History; then one tap on Live starts a session by itself |
 
 `common/` holds shared steps. To add a flow: put its selectors in `elements/pages.js`, add
 `flows/<name>.yaml`, and add `<name>` to the list in `ci.sh`. Not automated: ESP32, smartwatch, voice, emotion accuracy,

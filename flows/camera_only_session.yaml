@@ -1,4 +1,5 @@
-# L-01, L-03, L-04: camera-only session, start to stop, then find that session in History.
+# L-01, L-03, L-04: camera-only session, start to stop, find it in History, then start a second
+# one with a single tap on Live.
 #
 # It deletes nothing: all CI runs share one test account, so clearing history would break
 # a run happening at the same time. The sessions pile up on that account.
@@ -80,3 +81,30 @@ tags:
 - scrollUntilVisible:
     element: ${output.page.history.card}
     timeout: 20000
+# Go Live (MEDS#137): one tap on Live, then touch nothing. The checks run and the start comes by
+# itself - on the emulator as the "Start with warnings?" question (no face). This relies on the
+# session above having saved "heart sensor off": with an unreachable sensor nothing starts.
+- tapOn: ${output.page.nav.home}
+- tapOn: ${output.page.nav.live}
+- extendedWaitUntil:
+    visible: '${output.page.readiness.startAnyway}|${output.page.live.title}'
+    timeout: 60000
+- tapOn:
+    text: ${output.page.readiness.startAnyway}
+    optional: true
+- extendedWaitUntil:
+    visible: ${output.page.live.title}
+    timeout: 30000
+- scrollUntilVisible:
+    element: ${output.page.live.stop}
+    timeout: 20000
+- tapOn: ${output.page.live.stop}
+- tapOn: ${output.page.live.endConfirm}
+- extendedWaitUntil:
+    notVisible: ${output.page.live.endTitle}
+    timeout: 20000
+# Let the save and the camera close finish before the run ends.
+- extendedWaitUntil:
+    visible: "qa-wait-text-that-never-appears"
+    timeout: 12000
+    optional: true

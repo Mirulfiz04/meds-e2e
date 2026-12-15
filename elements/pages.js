@@ -23,6 +23,7 @@ output.page = {
     history: 'History',
     insights: 'Insights',
     profile: 'Profile',
+    live: 'Start a live session.*', // the docked centre button
   },
   home: {
     startSession: 'Start New Session',

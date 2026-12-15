@@ -71,7 +71,8 @@ sleep 5
 adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mCurrentRotation|mLastOrientation|mRotation=" | head -8
 adb exec-out screencap -p > /tmp/rot.png; file /tmp/rot.png
 adb shell settings put system user_rotation 0
-find "$HOME/.maestro" . ../.. -maxdepth 6 -name "qa-*.png" -exec cp {} "$OUT"/ ; 2>/dev/null; ls "$OUT"
+find "$HOME/.maestro" . ../.. -maxdepth 7 -name "qa-*.png" -exec cp -t "$OUT" {} +
+echo "--- QA TEMP files"; ls "$OUT"; find / -name "qa-live*" 2>/dev/null | head -3
 echo "--- QA TEMP: release build keeps the notification icon"
 ( cd ../.. && flutter build apk --release --target-platform android-x64 2>&1 | tail -3 &&
   "$(ls -d "$ANDROID_HOME"/build-tools/*/ | tail -1)aapt2" dump resources build/app/outputs/flutter-apk/app-release.apk | grep -A3 "ic_stat_meds" )

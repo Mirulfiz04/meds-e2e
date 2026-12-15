@@ -95,15 +95,12 @@ tags:
 - extendedWaitUntil:
     visible: ${output.page.live.title}
     timeout: 30000
-# Same order as above: wait for the running clock before Stop. Tapped straight after the start,
-# Stop did not open its dialog (CI run 49436573019).
+# The clock shows the session really runs. End it with Back, which asks the same question as Stop:
+# Stop sits below the fold, where Maestro can report it visible while the bottom bar takes the tap.
 - scrollUntilVisible:
     element: ${output.page.live.timerRunning}
     timeout: 20000
-- scrollUntilVisible:
-    element: ${output.page.live.stop}
-    timeout: 20000
-- tapOn: ${output.page.live.stop}
+- back
 - assertVisible: ${output.page.live.endTitle}
 - tapOn: ${output.page.live.endConfirm}
 - extendedWaitUntil:

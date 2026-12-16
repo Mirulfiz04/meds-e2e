@@ -16,9 +16,11 @@ tags:
 - extendedWaitUntil:
     visible: ${output.page.readiness.title}
     timeout: 20000
-# Turn the heart-rate sensor off => camera-only mode. Keep this the first tap: touching the
-# screen also stops the automatic start (MEDS#137).
-- tapOn:
+# A fresh install has Heart-rate device = None, so this is a camera-only session and there is no
+# sensor switch (MEDS#173). Keep this the first tap: touching the screen stops the automatic
+# start (MEDS#137).
+- tapOn: ${output.page.readiness.title}
+- assertNotVisible:
     id: ${output.page.readiness.heartRateSwitchId}
 # The button is below the fold, and stays disabled until the checks pass.
 - scrollUntilVisible:
@@ -42,7 +44,7 @@ tags:
     timeout: 30000
 # The rest of the live screen is below the camera preview, so scroll to it.
 - scrollUntilVisible:
-    element: ${output.page.live.cameraOnly}
+    element: ${output.page.live.timerRunning}
     timeout: 20000
 # shortcut: fixed 8 s wait so at least one reading is saved (every 5 s); no "readings saved" text to wait on.
 - extendedWaitUntil:
@@ -82,8 +84,8 @@ tags:
     element: ${output.page.history.card}
     timeout: 20000
 # Go Live (MEDS#137): one tap on Live, then touch nothing. The checks run and the start comes by
-# itself - on the emulator as the "Start with warnings?" question (no face). This relies on the
-# session above having saved "heart sensor off": with an unreachable sensor nothing starts.
+# itself - on the emulator as the "Start with warnings?" question (no face). With
+# Heart-rate device = None no sensor is checked, so nothing holds the start up.
 - tapOn: ${output.page.nav.home}
 - tapOn: ${output.page.nav.live}
 - extendedWaitUntil:

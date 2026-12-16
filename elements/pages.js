@@ -50,7 +50,7 @@ output.page = {
     card: '.*View Summary.*',
   },
   insights: {
-    subtitle: 'Understand your emotions & wellness better.',
+    subtitle: 'Understand your emotions & wellness better.|Your trends', // old | new top bar (MEDS #176)
   },
   profile: {
     privacy: 'Privacy & Security.*', // the card label repeats the title (MEDS #99)
